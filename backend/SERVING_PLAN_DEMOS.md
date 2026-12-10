@@ -1,5 +1,7 @@
 # Serving plan — the three demos
 
+> **Note, 10 December 2026:** this document predates the 10 November 2026 Lab restructure (commit `9c5292a`). The `Lab/arena` and `Lab/triage` folders it cites are no longer in the working tree; they remain in Git history. Current experiments are indexed in `Lab/README.md`.
+
 Date: 2026-10-29. Design only; every paid launch follows ask-before-compute
 (exact command, machine, duration, cost, approval — one session at a time).
 
@@ -40,7 +42,7 @@ Date: 2026-10-29. Design only; every paid launch follows ask-before-compute
 ## Lifecycle and cost discipline (non-negotiable)
 
 - One paid session at a time; 60-minute first sessions; teardown at end and
-  on failure, independent of client disconnects (pattern: `serving/aws/session.py`)
+  on failure, independent of client disconnects (pattern: `backend/aws/session.py`)
 - SageMaker endpoints deleted after eval; the Bedrock import (storage) is
   the only always-on cost by choice
 - Billing alarm at $50 before any GPU launch

@@ -20,4 +20,4 @@
 - Original sections from Services through Footer match the pre-inline backup byte for byte. No production promotion or new paid inference performed.
 
 Preview: https://sova-native-huyrf1bnk-aniiiixds-projects.vercel.app/#live-demo
-Screenshot: ../Research/sova-labs/sova-comparison-preview.jpg
+Screenshot: [sova-comparison-preview.jpg](../../Research/sova-labs/sova-comparison-preview.jpg)

@@ -1,5 +1,7 @@
 # YC Requests for Startups — knowledge source
 
+> **Note, 10 December 2026:** this document predates the 10 November 2026 Lab restructure (commit `9c5292a`). The `Lab/arena` and `Lab/triage` folders it cites are no longer in the working tree; they remain in Git history. Current experiments are indexed in `Lab/README.md`.
+
 - **Source:** https://www.ycombinator.com/rfs (Winter 2027 edition)
 - **Fetched:** 2026-10-29 via Firecrawl
 - **Files:** `yc-rfs.html` (raw HTML, the knowledge source), `yc-rfs.md`

@@ -1,6 +1,9 @@
-# HANDOFF — IAM fix only (for the next agent)
+# IAM deploy policy for the serving stack
 
-## Status — completed 2026-11-04
+**Completed 4 November 2026. Nothing here needs doing again.** This was a
+handoff note, formerly `HANDOFF.md` in the `backend` folder, and is kept as a record.
+
+## Outcome
 
 Created `arn:aws:iam::169970912263:policy/SovaServingDeploy` and attached it
 directly to IAM user `PassKarwado` through the AWS console. The Permissions tab
@@ -10,8 +13,11 @@ Corrected three invalid action names in `infra/deploy-policy.json` before creati
 `cloudwatch:DeleteMetricAlarms` became `cloudwatch:DeleteAlarms`; removed
 `budgets:CreateBudget` and `budgets:DeleteBudget`, which are covered by the existing
 `budgets:ModifyBudget`. AWS policy validation then showed zero errors.
-The policy retains broad resource wildcards, including IAM PassRole and
-CreateServiceLinkedRole warnings; it should not be described as least-privilege.
+
+**The policy is not least-privilege.** It retains broad resource wildcards,
+including IAM PassRole and CreateServiceLinkedRole warnings. The original
+instructions below called it "intentionally least-privilege"; that description
+was wrong and is corrected here.
 
 Read-only checks with `--profile passkarwado`:
 - STS identity: `arn:aws:iam::169970912263:user/PassKarwado`.
@@ -21,11 +27,14 @@ Read-only checks with `--profile passkarwado`:
 - IAM GetRole for `sova-serving-instance-role`: `NoSuchEntity`, not AccessDenied;
   authorization works, but this role does not exist.
 
-The original instructions below are retained for context; do not recreate the policy.
+## Original instructions (historical)
+
+Kept for context. Do not recreate the policy. The file path in the CLI example
+was updated to be relative to the repository root; the rest is as written.
 
 One job: give the IAM user `PassKarwado` permission to deploy the serving stack. Nothing else.
 
-## Blocker
+### Blocker
 
 Terraform plan fails with:
 `UnauthorizedOperation: User arn:aws:iam::169970912263:user/PassKarwado is not authorized to
@@ -33,29 +42,29 @@ perform: ec2:DescribeAvailabilityZones` (and it lacks EC2/IAM/autoscaling/ELB/bu
 
 Local creds are already active for this user — no key setup needed.
 
-## The fix
+### The fix
 
 Policy JSON already written and validated: **`backend/infra/deploy-policy.json`**
 
 Two equivalent ways to attach (either one):
 
-### A) CLI (needs an admin identity)
+#### A) CLI (needs an admin identity)
 ```bash
 export AWS_PROFILE=<admin-profile>   # NOT passkarwado — it cannot edit itself
 aws iam create-policy \
   --policy-name SovaServingDeploy \
-  --policy-document file:///Users/anixd/Documents/Sova/HeavyWork/backend/infra/deploy-policy.json
+  --policy-document file://backend/infra/deploy-policy.json
 aws iam attach-user-policy \
   --user-name PassKarwado \
   --policy-arn arn:aws:iam::169970912263:policy/SovaServingDeploy
 ```
 
-### B) Console (admin/root login)
+#### B) Console (admin/root login)
 IAM → Users → `PassKarwado` → Add permissions → Attach policies directly →
 Create policy → JSON tab → paste `backend/infra/deploy-policy.json` →
 name `SovaServingDeploy` → Create → select it → Add permissions.
 
-## Verify
+### Verify
 
 ```bash
 export AWS_PROFILE=passkarwado
@@ -63,8 +72,8 @@ aws ec2 describe-availability-zones --region us-east-2 --query 'AvailabilityZone
 ```
 Returns a zone name (e.g. `us-east-2a`) instead of `UnauthorizedOperation` → done.
 
-## Do NOT
+### Do NOT
 
 - Do not run `deploy.sh` / create any resources — that is explicitly out of scope for this handoff
-- Do not modify the policy contents; it is intentionally least-privilege for the stack in `backend/infra/`
+- Do not modify the policy contents; it is intentionally least-privilege for the stack in `backend/infra/` (incorrect; see Outcome)
 - Do not touch `~/.aws/credentials`

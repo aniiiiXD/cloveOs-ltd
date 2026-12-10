@@ -23,7 +23,7 @@ Follow the user's `ask-before-compute` skill: show the exact command, machine, e
 From `backend`, after approval:
 
 ```sh
-caffeinate -i python3 serving/aws/session.py --minutes 60
+caffeinate -i python3 aws/session.py --minutes 60
 ```
 
 The script verifies AWS account, registered model/configuration, and every staged file size before invoking:

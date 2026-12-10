@@ -1,5 +1,7 @@
 # Clove OS Studio finance demo
 
+> **Note, 10 December 2026:** this guide describes the October 2026 Fin-o1-14B release on Bedrock. The inference gateway has since moved to the Qwen3-4B model catalog; see the [inference API guide](inference.md). The recorded runs below are unchanged, but the live-run steps have not been re-checked against the current deployment.
+
 Route: `/demo`. A finance-workflow demonstration built on the existing Fin-o1-14B Bedrock endpoint. The homepage navigation links to it.
 
 Both example tabs initially show genuine outputs recorded on 24 October 2026, labeled **Recorded run** with their original timing and token counts. Aster returned 659 output tokens in 11.083 seconds; Northline returned 647 in 9.433 seconds. Both passed all four numeric checks. Aster was tested through the local app against Bedrock; Northline through the deployed Vercel app and OIDC. These are smoke tests, not a comparative or load benchmark. The recordings contain only the fictional sample documents, and the UI rejects a recording when the current source or task instruction differs. Public visitors can inspect and export these recordings without incurring inference costs.

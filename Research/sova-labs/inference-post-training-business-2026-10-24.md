@@ -112,7 +112,7 @@ Report warm results separately, as requested, but include warm-capacity cost in 
 
 **8. What we have and what remains**
 
-The existing Fin-o1 endpoint and short tests support a serving demonstration. They do not establish enterprise quality, concurrency capacity, tenant isolation, training automation, or a profitable service. Our recorded warm tests were about 40–60 output tokens/sec end-to-end on elementary arithmetic. [Local validation](../serving/bedrock/validation.json)
+The existing Fin-o1 endpoint and short tests support a serving demonstration. They do not establish enterprise quality, concurrency capacity, tenant isolation, training automation, or a profitable service. Our recorded warm tests were about 40–60 output tokens/sec end-to-end on elementary arithmetic. [Local validation](../../backend/bedrock/validation.json)
 
 One imported model copy currently uses two CMUs. At published Virginia rates, continuous active capacity is about $6.86/hour, approximately $5,009 over a 730-hour month, plus storage and other charges. Bursty use bills in five-minute windows. This is a capacity cost, not evidence of savings relative to a token-priced API. [AWS pricing](https://aws.amazon.com/bedrock/pricing/)
 

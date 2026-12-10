@@ -1,10 +1,17 @@
-# HeavyWork is a single repository. Nested source folders are ordinary files.
+# This is a single repository. Nested source folders are ordinary files.
 # Exclude accidentally copied Git metadata; do not initialize nested repositories.
 **/.git/
 
 # Local tooling
 .firecrawl/
 .claude/
+
+# Marketing kits stay local and are never pushed
+startup/marketing-assets/
+website/public/sova-marketing-assets/
+
+# Vendored third-party packages installed beside an experiment
+Lab/decision models/laya-highway/deps/
 
 # OS / Python
 .DS_Store
