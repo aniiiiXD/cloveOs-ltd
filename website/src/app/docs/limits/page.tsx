@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const LIMITS: [string, string][] = [
-  ["Model", "One of the catalog ids: sova-finance, sova-code, sova-reason, qwen3-4b"],
+  ["Model", "One of the preset ids listed in the API catalog"],
   ["Messages", "1 to 64 per request"],
   ["Message text", "Up to 16,000 UTF-8 bytes total, across all messages"],
   ["max_tokens", "Integer, 1 to 4096. Default 1024"],
@@ -45,7 +45,7 @@ export default function LimitsPage() {
         </p>
         <P>
           Streaming support differs by lane: the managed lane streams, the
-          sovereign GPU lane is non-streaming at launch. See{" "}
+          dedicated GPU lane is non-streaming at launch. See{" "}
           <Link href="/docs/streaming" className="ulink">
             Streaming
           </Link>

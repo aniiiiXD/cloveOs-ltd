@@ -20,7 +20,7 @@ const PORTAL_FACTS = [
 
 const MANAGE_FACTS = [
   "Generate a new key at /portal/keys. Like every Clove OS key, it is shown exactly once, at issue.",
-  "Revoke a key you no longer need. It stops authenticating; usage history stays with Sova.",
+  "Revoke a key you no longer need. It stops authenticating; usage history stays with Clove OS.",
   "Request-level records are kept for 30 days, which is the deepest window the charts cover.",
 ];
 

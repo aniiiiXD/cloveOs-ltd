@@ -1,0 +1,558 @@
+/* Story components: verifier diagram, cost shape, step demo, plain squares. */
+
+.mono {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--sand);
+}
+.gold {
+  color: var(--gold);
+}
+
+/* ---------- diagram ---------- */
+.diagram {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.diagramCanvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 8;
+  max-height: 420px;
+  font-family: var(--font-mono), monospace;
+}
+@media (max-width: 720px) {
+  .diagramCanvas {
+    aspect-ratio: 5 / 6;
+    max-height: none;
+  }
+}
+.diagramCost {
+  border-top: 1px solid var(--line);
+  padding: 16px 28px 16px;
+}
+@media (max-width: 720px) {
+  .diagramCost {
+    padding: 16px 20px 18px;
+  }
+}
+
+/* ---------- cost shape ---------- */
+.cost {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  grid-template-areas:
+    "main note"
+    "cap cap";
+  gap: 6px 40px;
+  align-items: center;
+}
+.costMain {
+  grid-area: main;
+}
+.costNote {
+  grid-area: note;
+  margin: 0;
+  color: var(--sand);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.cost figcaption {
+  grid-area: cap;
+  color: var(--sand-dim);
+}
+.costPlot {
+  position: relative;
+  height: 96px;
+  margin-top: 8px;
+}
+.costPlot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.costTag {
+  position: absolute;
+  padding-left: 8px;
+  background: var(--panel);
+}
+.costTagGold {
+  color: var(--gold);
+}
+.costAxisLabels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-top: 6px;
+}
+.costAxisLabels span:nth-child(2) {
+  grid-column: 2;
+  width: max-content;
+  justify-self: center;
+}
+.costAxis {
+  stroke: rgba(91, 85, 75, 0.3);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.costMark {
+  stroke: rgba(91, 85, 75, 0.4);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  vector-effect: non-scaling-stroke;
+}
+.costLarge {
+  fill: none;
+  stroke: rgba(91, 85, 75, 0.75);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.costSmall {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+.costOn .costSmall {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.costCompact {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "main"
+    "cap";
+}
+.costCompact .costPlot {
+  height: 64px;
+}
+@media (max-width: 720px) {
+  .cost {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "note"
+      "cap";
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .costSmall {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+/* ---------- plain squares ---------- */
+.squares {
+  display: grid;
+  gap: 4px;
+}
+.squares i {
+  display: block;
+  aspect-ratio: 1;
+  background: rgba(91, 85, 75, 0.25);
+}
+.squares i.sqGold {
+  background: var(--gold);
+}
+
+/* ---------- step demo ---------- */
+.demoWrap {
+  position: relative;
+}
+.demoSticky {
+  height: 250vh;
+}
+.demoStick {
+  display: grid;
+  gap: 24px;
+}
+.demoSplit {
+  grid-template-columns: 4fr 8fr;
+  gap: 56px;
+  align-items: start;
+}
+.demoStack {
+  max-width: none;
+}
+.demoPin {
+  position: sticky;
+  top: 90px;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.step {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.stepBtn {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  min-height: 44px;
+  padding: 18px 0 18px 20px;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: rgba(91, 85, 75, 0.4);
+  transition: color 300ms ease-in-out;
+}
+.stepTitle {
+  font-size: 1.75rem;
+  font-stretch: 90%;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.stepOn .stepBtn {
+  color: var(--bone);
+}
+.stepLine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 400ms var(--ease);
+}
+.stepOn .stepLine {
+  transform: scaleY(1);
+}
+.stepBtn .mono {
+  color: inherit;
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chipItem {
+  position: relative;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.chipBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: none;
+  border: 0;
+  color: rgba(91, 85, 75, 0.7);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chipTitle {
+  font-size: 0.9375rem;
+}
+.chipLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms var(--ease);
+}
+.chipItem.stepOn {
+  border-color: var(--line-2);
+}
+.chipItem.stepOn .chipBtn {
+  color: var(--bone);
+}
+.chipItem.stepOn .chipLine {
+  transform: scaleX(1);
+}
+.chipBtn .mono {
+  color: inherit;
+}
+
+.console {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.demoSplit .console {
+  min-height: 480px;
+}
+.demoPin .console {
+  min-height: clamp(520px, calc(100svh - 150px), 640px);
+}
+.consoleHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.chip {
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--bone);
+  white-space: nowrap;
+  transition:
+    color 300ms,
+    border-color 300ms;
+}
+.chipGold {
+  color: var(--gold);
+  border-color: rgba(143, 86, 8, 0.5);
+}
+.consoleBody {
+  flex: 1;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 14px;
+}
+.consoleFoot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  color: var(--sand-dim);
+}
+.blk {
+  transition: opacity 400ms ease-in-out;
+}
+.blkNow {
+  opacity: 1;
+}
+.blkPast {
+  opacity: 0.35;
+}
+.blkGhost {
+  opacity: 0.12;
+}
+.invoice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--panel-2);
+}
+.invoiceRow {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 12px;
+  color: var(--bone);
+  min-height: 24px;
+}
+.replyBlock,
+.trainBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.replyOwned .bubble {
+  border-left: 2px solid var(--gold);
+}
+.bubble {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  color: var(--bone);
+  min-height: 48px;
+}
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: rgba(91, 85, 75, 0.7);
+  animation: blink 1.2s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.verifierBox {
+  position: relative;
+  padding: 26px 14px 14px;
+  border: 1px dashed transparent;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 500ms var(--ease);
+}
+.verifierBoxOn {
+  border-color: rgba(91, 85, 75, 0.55);
+}
+.verifierTag {
+  position: absolute;
+  top: 6px;
+  left: 14px;
+}
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.checks li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--bone);
+}
+.checkOut {
+  opacity: 0.14;
+}
+.checkIn {
+  opacity: 1;
+  transition: opacity 350ms var(--ease);
+}
+.ok {
+  color: var(--gold);
+}
+.fadeIn {
+  opacity: 1;
+  transition: opacity 400ms var(--ease);
+}
+.fadeOut {
+  opacity: 0.1;
+}
+.cellRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cellRow i {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.cellOff {
+  background: rgba(91, 85, 75, 0.18);
+}
+.cellOn {
+  background: var(--gold);
+  transition: background-color 200ms;
+}
+.modelBlock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.modelSq {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background: rgba(91, 85, 75, 0.25);
+  transition: background-color 500ms var(--ease);
+}
+.modelBlock strong {
+  display: block;
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: rgba(21, 19, 15, 0.35);
+  transition: color 500ms var(--ease);
+}
+.modelBlock span {
+  display: block;
+}
+.modelBlockOn .modelSq {
+  background: var(--gold);
+}
+.modelBlockOn strong {
+  color: var(--bone);
+}
+.spark {
+  max-width: 440px;
+}
+
+@media (max-width: 720px) {
+  .demoSticky {
+    height: auto;
+  }
+  .consoleBody {
+    padding: 16px;
+  }
+  .invoice {
+    grid-template-columns: 1fr;
+  }
+  .consoleHead {
+    padding: 14px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+  .stepLine,
+  .chipLine {
+    transition: none;
+  }
+}
+
+.blkOwned .modelBlock {
+  border-left: 2px solid var(--gold);
+  opacity: 1;
+}
+.blkOwned {
+  opacity: 1;
+}
+@media (max-width: 720px) {
+  .blkPast,
+  .blkGhost {
+    display: none;
+  }
+  .console {
+    max-height: 560px;
+    overflow: hidden;
+  }
+  .consoleBody {
+    justify-content: flex-start;
+  }
+}
+
+/* light system: rounded controls */
+.stepBtn { border-radius: 20px; }
+.chipBtn { border-radius: 9999px; }

@@ -1,37 +1,18 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Roboto_Flex, Roboto, Roboto_Mono, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Instrument_Sans } from "next/font/google";
 import { BRAND_NAME, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex-sans",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const robotoFlex = Roboto_Flex({
-  variable: "--font-roboto-flex",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  display: "swap",
-});
-
-const roboto = Roboto({
-  variable: "--font-roboto",
+// Variable names are kept (--font-archivo / --font-roboto-mono) so every
+// existing reference picks up the new faces.
+const archivo = Instrument_Sans({
+  variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
 });
 
-const robotoMono = Roboto_Mono({
+const robotoMono = Geist_Mono({
   variable: "--font-roboto-mono",
-  subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
   subsets: ["latin"],
   display: "swap",
 });
@@ -57,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${robotoFlex.variable} ${roboto.variable} ${robotoMono.variable} ${instrumentSerif.variable} antialiased`}
+      className={`${archivo.variable} ${robotoMono.variable} antialiased`}
     >
       <body>{children}</body>
     </html>

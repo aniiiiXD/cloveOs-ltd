@@ -8,12 +8,12 @@ import Callout from "../callout";
 export const metadata: Metadata = {
   title: "Quickstart",
   description:
-    "Get a Clove OS API key, send your first chat completion to qwen3-4b, read the response, and watch your usage at /portal.",
+    "Get a Clove OS API key, send your first chat completion, read the response, and watch your usage at /portal.",
 };
 
 // String.raw keeps the shell line continuations literal.
-const CURL_FIRST = String.raw`curl https://sova-native.vercel.app/api/v1/chat/completions \
-  -H "Authorization: Bearer $SOVA_API_KEY" \
+const CURL_FIRST = String.raw`curl https://your-host.example/api/v1/chat/completions \
+  -H "Authorization: Bearer $CLOVE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "qwen3-4b",
@@ -62,7 +62,7 @@ export default function QuickstartPage() {
           <div className="min-w-0 flex-1">
             <h2 className="display text-[1.5rem]">Get a key</h2>
             <P>
-              Keys are issued by Sova. Book a call and tell us the workload; we
+              Keys are issued by Clove OS. Book a call and tell us the workload; we
               mint a key sized for it. The full key is shown exactly once, at
               issue, so have a secret manager ready.
             </P>
@@ -101,7 +101,7 @@ export default function QuickstartPage() {
             <CodeBlock
               lang="bash"
               label="set your key"
-              code={`export SOVA_API_KEY="sk-sova-..."`}
+              code={`export CLOVE_API_KEY="sk-..."`}
             />
             <CodeBlock
               lang="bash"
@@ -127,7 +127,7 @@ export default function QuickstartPage() {
               <C>finish_reason: &quot;stop&quot;</C> means the model finished on
               its own; <C>usage</C> reports prompt, completion, and total tokens
               for the call. Every response also carries an{" "}
-              <C>X-Request-Id</C> header you can quote back to Sova.
+              <C>X-Request-Id</C> header you can quote back to Clove OS.
             </P>
           </div>
         </li>

@@ -54,7 +54,7 @@ export default function Sidebar({ email }: { email: string }) {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-[var(--line)] bg-[var(--paper-3)] px-4 py-7 md:flex">
+      <aside className="sticky top-24 hidden h-[calc(100svh-6rem)] w-60 shrink-0 flex-col self-start rounded-3xl border border-[var(--line)] bg-[var(--panel)] m-4 border-r border-[var(--line)] px-4 py-7 md:flex">
         <div className="px-3">
           <Link
             href="/"
@@ -108,7 +108,7 @@ export default function Sidebar({ email }: { email: string }) {
       </aside>
 
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-40 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--paper)_84%,transparent)] backdrop-blur-md md:hidden">
+      <div className="border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--paper)_84%,transparent)] backdrop-blur-md md:hidden">
         <div className="flex items-center justify-between px-5 pt-4">
           <Link
             href="/"

@@ -7,12 +7,12 @@ import Callout from "../callout";
 export const metadata: Metadata = {
   title: "Authentication",
   description:
-    "Clove OS API keys are sk-sova-<48 hex>, sent as a bearer token, shown once at issue, and stored only as a SHA-256 fingerprint. Manage keys at /portal/keys.",
+    "Clove OS API keys are sent as a bearer token, shown once at issue, and stored only as a SHA-256 fingerprint. Manage keys at /portal/keys.",
 };
 
-const KEY_FORMAT = `sk-sova-<48 lowercase hex characters>`;
+const KEY_FORMAT = `sk-<48 lowercase hex characters>`;
 
-const BEARER_HEADER = `Authorization: Bearer $SOVA_API_KEY`;
+const BEARER_HEADER = `Authorization: Bearer $CLOVE_API_KEY`;
 
 const ERROR_401 = `{
   "error": {
@@ -39,8 +39,8 @@ export default function AuthenticationPage() {
 
       <Section id="key-format" title="Key format">
         <P>
-          A Clove OS key is the prefix <C>sk-sova-</C> followed by 48 lowercase hex
-          characters. Anything else is rejected.
+          A Clove OS key has a fixed prefix followed by 48 lowercase hex
+          characters, shown below. Anything else is rejected.
         </P>
         <CodeBlock lang="text" label="key format" code={KEY_FORMAT} />
       </Section>
@@ -62,8 +62,7 @@ export default function AuthenticationPage() {
       <Section id="failures" title="When authentication fails">
         <P>
           A missing, malformed, or unknown key gets a 401 with the standard
-          error envelope. Check that the header reads{" "}
-          <C>Bearer sk-sova-...</C> with no trailing whitespace or quotes.
+          error envelope. Check that the header carries the full key after <C>Bearer</C>, with no trailing whitespace or quotes.
         </P>
         <CodeBlock lang="json" label="401 response body" code={ERROR_401} />
       </Section>
@@ -79,7 +78,7 @@ export default function AuthenticationPage() {
         </P>
         <P>
           Generating a key shows it once, like every other key. Revoking a key
-          stops it from authenticating; your usage history stays with Sova.
+          stops it from authenticating; your usage history stays with Clove OS.
         </P>
       </Section>
     </>

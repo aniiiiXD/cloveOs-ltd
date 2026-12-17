@@ -1,47 +1,53 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Clove OS — shared interface tokens
-   Near-black base, near-white ink, monochrome glass surfaces with a
-   masked gradient border, and vermilion reserved only as a live signal.
-   Display = Roboto Flex, body = IBM Plex Sans, UI = Roboto.
-   Instrument Serif is retained for the wordmark; code uses Roboto Mono.
+   Clove OS: one set of tokens for the whole site.
+   Light cream ground, ink text, muted body copy, ochre as the only accent.
+   Instrument Sans for headings and body, Geist Mono for labels and code.
+   The old token names are remapped so unmigrated surfaces recolour too.
    ============================================================ */
 :root {
-  --paper:    #0A0A0C;   /* page ground — near-black */
-  --paper-2:  #141417;   /* raised solid panels / grid cells */
-  --paper-3:  #0F0F12;   /* wells / insets */
+  --ground:   #fbf9f4;   /* page */
+  --panel:    #ffffff;   /* raised panel */
+  --panel-2:  #f3eee3;   /* wells, code blocks */
+  --line:     #e4ded2;
+  --line-2:   #d8d1c2;
+  --bone:     #15130f;   /* headings, primary text */
+  --sand:     #5b554b;   /* body text */
+  --sand-dim: #5b554b;   /* captions */
+  --gold:     #8f5608;   /* accent: primary action, tags, active */
+  --gold-2:   #6f4206;
+  --gold-3:   #b7791f;
+  --glow:     rgba(246, 217, 176, 0.7);   /* the one warm bloom */
+  --ease:     cubic-bezier(0.22, 1, 0.36, 1);
 
-  --ink:      #F5F4F2;   /* primary text — near-white */
-  --muted:    #A6A6AE;   /* secondary text */
-  --faint:    #86868F;   /* captions — ≥4.5:1 on every dark surface (5.1:1 worst case) */
-
-  /* repurposed for the dark theme: a near-white "primary" neutral so
-     legacy var(--pine) usages (ticks, labels, the featured card) read light */
-  --pine:     #ECECEE;
-  --pine-2:   #D4D4D8;
-  --pine-ink: #CDCDD3;
-
-  --signal:   #FF5C2E;   /* vermilion — LIVE signal only. Bright enough for AA small text on dark (5.97:1 on --paper-2). */
-
-  --line:     rgba(255, 255, 255, 0.10);
-  --line-2:   rgba(255, 255, 255, 0.16);
-  --line-3:   rgba(255, 255, 255, 0.26);
+  /* legacy names */
+  --paper:    var(--ground);
+  --paper-2:  var(--panel);
+  --paper-3:  var(--panel-2);
+  --ink:      var(--bone);
+  --muted:    var(--sand);
+  --faint:    var(--sand-dim);
+  --pine:     var(--bone);
+  --pine-2:   var(--bone);
+  --pine-ink: var(--bone);
+  --signal:   var(--gold);
+  --line-3:   #c9c1b0;
 }
 
 @theme inline {
-  --font-display: var(--font-roboto-flex);
-  --font-sans:    var(--font-ibm-plex-sans);
-  --font-ui:      var(--font-roboto);
+  --font-display: var(--font-archivo);
+  --font-sans:    var(--font-archivo);
+  --font-ui:      var(--font-archivo);
   --font-mono:    var(--font-roboto-mono);
 
-  --color-paper:   var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-ink:     var(--ink);
-  --color-muted:   var(--muted);
-  --color-faint:   var(--faint);
-  --color-pine:    var(--pine);
-  --color-signal:  var(--signal);
+  --color-paper:   var(--ground);
+  --color-paper-2: var(--panel);
+  --color-ink:     var(--bone);
+  --color-muted:   var(--sand);
+  --color-faint:   var(--sand-dim);
+  --color-pine:    var(--bone);
+  --color-signal:  var(--gold);
 }
 
 @layer base {
@@ -76,12 +82,12 @@
 
   ::-webkit-scrollbar { width: 11px; height: 11px; }
   ::-webkit-scrollbar-track { background: var(--paper); }
-  ::-webkit-scrollbar-thumb { background: #26262b; border-radius: 99px; border: 3px solid var(--paper); }
-  ::-webkit-scrollbar-thumb:hover { background: #34343b; }
+  ::-webkit-scrollbar-thumb { background: #d8d1c2; border-radius: 99px; border: 3px solid var(--paper); }
+  ::-webkit-scrollbar-thumb:hover { background: #c9c1b0; }
 
   :focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 2px;
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
     border-radius: 3px;
   }
 }
@@ -93,9 +99,9 @@
 
   .display {
     font-family: var(--font-display), sans-serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.03;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.06;
   }
 
   .lead {
@@ -109,11 +115,11 @@
     align-items: center;
     gap: 0.6rem;
     font-family: var(--font-mono), monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--sand-dim);
   }
 
   /* --- layout --- */
@@ -193,23 +199,24 @@
     min-height: 44px;           /* AA touch-target floor */
     max-width: 100%;
     padding: 0.6rem 1.2rem;
-    border-radius: 0.65rem;
+    border-radius: 9999px;
     transition: transform .16s ease, background .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease;
     white-space: normal;        /* labels wrap instead of overflowing at 320px */
     cursor: pointer;
   }
   .btn svg { flex: none; }
   .btn-primary {
-    color: #0a0a0c;
-    background: #ffffff;
-    border: 1px solid #ffffff;
+    color: #fff;
+    font-weight: 500;
+    background: var(--gold);
+    border: 1px solid var(--gold);
   }
-  .btn-primary:hover { background: rgba(255, 255, 255, 0.86); transform: translateY(-1px); }
+  .btn-primary:hover { background: var(--gold-2); border-color: var(--gold-2); transform: translateY(-1px); }
   .btn-primary:active { transform: translateY(0); }
   /* secondary: solid dark fill + visible outline so it stays readable over the hero photo */
   .btn-ghost {
     color: var(--ink);
-    border-radius: 0.65rem;
+    border-radius: 9999px;
     background: color-mix(in oklab, var(--paper) 74%, transparent);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -217,10 +224,16 @@
   }
   .btn-ghost:hover {
     background: color-mix(in oklab, var(--paper) 90%, transparent);
-    border-color: rgba(255, 255, 255, 0.42);
+    border-color: var(--line-3);
     transform: translateY(-1px);
   }
   .btn-ghost:active { transform: translateY(0); }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
 
   /* --- signal system --- */
   .signal-dot {
@@ -310,7 +323,7 @@
   .hero-caption {
     max-width: clamp(21rem, 42vw, 36rem);
     padding-top: 1.1rem;
-    color: #ffffff;
+    color: var(--bone);
     font-size: clamp(1.05rem, 0.55rem + 1vw, 1.4rem);
     line-height: 1.5;
     text-align: left;

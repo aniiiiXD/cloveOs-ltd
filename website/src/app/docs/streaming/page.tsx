@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 // String.raw keeps the shell line continuations literal.
-const CURL_STREAM = String.raw`curl -N https://sova-native.vercel.app/api/v1/chat/completions \
-  -H "Authorization: Bearer $SOVA_API_KEY" \
+const CURL_STREAM = String.raw`curl -N https://your-host.example/api/v1/chat/completions \
+  -H "Authorization: Bearer $CLOVE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "qwen3-4b",
@@ -54,8 +54,8 @@ export default function StreamingPage() {
 
       <Section id="shape" title="Shape of the stream">
         <Facts items={STREAM_FACTS} />
-        <Callout variant="warning" title="The sovereign GPU lane is non-streaming at launch">
-          Streaming runs on the managed lane. The sovereign GPU lane rejects{" "}
+        <Callout variant="warning" title="The dedicated GPU lane is non-streaming at launch">
+          Streaming runs on the managed lane. The dedicated GPU lane rejects{" "}
           <C>stream=true</C> with 400. Non-streaming requests work on both
           lanes.
         </Callout>

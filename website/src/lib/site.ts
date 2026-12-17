@@ -1,7 +1,7 @@
 export const BRAND_NAME = "Clove OS";
-export const SITE_TITLE = `${BRAND_NAME} | Own your AI`;
+export const SITE_TITLE = `${BRAND_NAME} | A model that’s yours to keep`;
 export const SITE_DESCRIPTION =
-  "Specialist AI models built and evaluated for deployment on infrastructure you control.";
+  "Clove OS trains a small open-weight model on your company’s work and tunes the stack that serves it. You keep the weights.";
 
 export const BOOKING_URL = "https://cal.com/aniruddh-sharma-rygvji/30min";
 
@@ -14,6 +14,6 @@ export const PRODUCT_ORIGIN = "https://sova-native.vercel.app";
  * The contact form separately delivers via Resend to
  * CONTACT_TO_EMAIL (server-side only).
  */
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "ani@cloveos.com";
 
 export const CONTACT_MAILTO = CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : "";

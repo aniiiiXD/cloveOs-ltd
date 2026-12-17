@@ -50,7 +50,7 @@ function NotConfigured() {
         Email and password sign-in is not switched on for this deployment
         yet. Book a call and we will set you up with an account and a key.
       </p>
-      <a href={BOOKING_URL} target="_blank" rel="noopener" className="btn btn-ghost mt-7 self-start">
+      <a href={BOOKING_URL} target="_blank" rel="noopener" className="btn btn-primary mt-7 self-start">
         Book a call
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <path d="M5 12h14M13 6l6 6-6 6" />
@@ -74,7 +74,6 @@ export default async function PortalLoginPage() {
     <div className="min-h-svh">
       {ephemeral && <EphemeralBanner />}
       <section className="relative overflow-hidden">
-        <div className="grid-bg absolute inset-0 opacity-70" aria-hidden />
         <div className="container-x relative grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
           <div>
             <p className="eyebrow">

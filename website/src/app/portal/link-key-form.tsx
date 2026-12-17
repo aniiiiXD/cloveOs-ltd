@@ -33,7 +33,7 @@ export default function LinkKeyForm() {
           name="key"
           required
           autoComplete="off"
-          placeholder="sk-sova-..."
+          placeholder="Paste your key"
           className={FIELD}
         />
       </label>

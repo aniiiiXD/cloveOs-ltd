@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 // String.raw keeps the shell line continuations literal.
-const CURL_BASIC = String.raw`curl https://sova-native.vercel.app/api/v1/chat/completions \
-  -H "Authorization: Bearer $SOVA_API_KEY" \
+const CURL_BASIC = String.raw`curl https://your-host.example/api/v1/chat/completions \
+  -H "Authorization: Bearer $CLOVE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "qwen3-4b",
@@ -46,8 +46,8 @@ const PYTHON_SDK = `import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://sova-native.vercel.app/api/v1",
-    api_key=os.environ["SOVA_API_KEY"],
+    base_url="https://your-host.example/api/v1",
+    api_key=os.environ["CLOVE_API_KEY"],
 )
 
 reply = client.chat.completions.create(
@@ -65,7 +65,7 @@ const REQUEST_FIELDS: [string, string, string][] = [
   [
     "model",
     "string",
-    `One of sova-finance, sova-code, sova-reason, qwen3-4b. Any other value is rejected with 400 and the message "model must be one of: sova-finance, sova-code, sova-reason, qwen3-4b."`,
+    `One of the preset ids listed in the API catalog. Any other value is rejected with 400 and a message that lists the valid ids.`,
   ],
   [
     "messages",
@@ -100,7 +100,7 @@ export default function ChatCompletionsPage() {
 
       <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-2)]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 p-5">
-          <span className="mono rounded-md bg-[var(--signal)] px-2 py-1 text-[0.72rem] font-medium tracking-[0.08em] text-[#0a0a0c]">
+          <span className="mono rounded-full bg-[var(--signal)] px-2 py-1 text-[0.72rem] font-medium tracking-[0.08em] text-[#0a0a0c]">
             POST
           </span>
           <code className="mono text-sm text-[var(--ink)]">/chat/completions</code>
@@ -108,7 +108,7 @@ export default function ChatCompletionsPage() {
         <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-[var(--line)] px-5 py-3">
           <span className="mono text-xs text-[var(--muted)]">Content-Type: application/json</span>
           <span className="mono text-xs text-[var(--muted)]">Body limit: 128 KiB</span>
-          <span className="mono text-xs text-[var(--muted)]">Auth: Bearer sk-sova-...</span>
+          <span className="mono text-xs text-[var(--muted)]">Auth: Bearer sk-...</span>
         </div>
       </div>
 
@@ -121,8 +121,7 @@ export default function ChatCompletionsPage() {
           field.&quot;
         </Callout>
         <Callout variant="info" title="Specialists are server-side presets">
-          The specialist ids (<C>sova-finance</C>, <C>sova-code</C>,{" "}
-          <C>sova-reason</C>) prepend a curated system prompt on the server,
+          The specialist presets in the catalog prepend a curated system prompt on the server,
           ahead of any system message you send. It cannot be removed or
           weakened, and it does not count against the 16,000-byte message
           budget. Responses echo the catalog id you requested. The full catalog
@@ -145,7 +144,7 @@ export default function ChatCompletionsPage() {
           lang="bash"
           label="curl · chat completions"
           code={CURL_BASIC}
-          caption="Store the key in an environment variable, as shown by $SOVA_API_KEY. Never commit it."
+          caption="Store the key in an environment variable, as shown by $CLOVE_API_KEY. Never commit it."
         />
         <CodeBlock
           lang="python"

@@ -16,15 +16,18 @@ export const metadata: Metadata = {
 
 // Supabase env vars missing: the gate cannot verify anyone. A quiet panel
 // instead of an exception; the rest of the site keeps working.
+const SEES = [
+  ["01", "Usage", "Tokens in and out, requests and success rate across every key on the account."],
+  ["02", "Keys", "Generate and revoke API keys yourself, one per environment."],
+  ["03", "Latency", "Per-model latency, slowest first, so you know what to tune."],
+];
+
 function NotConfigured() {
   return (
     <div className="min-h-svh">
       <section>
-        <div className="container-x max-w-2xl py-12 sm:py-20">
-          <p className="eyebrow">
-            <span className="signal-dot--calm inline-block h-2 w-2 rounded-full" aria-hidden />{" "}
-            Customer console
-          </p>
+        <div className="container-x max-w-2xl pt-12 pb-10 sm:pt-20">
+          <p className="eyebrow">| · CUSTOMER CONSOLE · |</p>
           <h1 className="display mt-5 text-[clamp(2.2rem,4.6vw,3.2rem)] text-[var(--ink)]">
             Accounts are not configured yet.
           </h1>
@@ -33,12 +36,25 @@ function NotConfigured() {
             service is not switched on for this deployment yet. Everything
             else on the site keeps working.
           </p>
-          <a href={BOOKING_URL} target="_blank" rel="noopener" className="btn btn-ghost mt-9">
+          <a href={BOOKING_URL} target="_blank" rel="noopener" className="btn btn-primary mt-9">
             Book a call
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
           </a>
+        </div>
+      </section>
+      <section className="pb-24">
+        <div className="container-x max-w-2xl">
+          <p className="eyebrow">| · WHAT YOU WILL SEE HERE · |</p>
+          <ul className="mt-6">
+            {SEES.map(([n, t, b]) => (
+              <li key={n} className="grid grid-cols-[48px_1fr] gap-3 border-t border-[var(--line)] py-6">
+                <span className="mono text-xs text-[var(--faint)]">{n}</span>
+                <div>
+                  <h2 className="text-xl font-medium text-[var(--ink)]">{t}</h2>
+                  <p className="mt-1 text-[var(--muted)]">{b}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>
@@ -63,11 +79,13 @@ export default async function PortalLayout({
 
   return (
     <div className="min-h-svh bg-[var(--paper)]">
-      <Sidebar email={user.email} />
-      <div className="md:pl-60">
-        <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
-          {children}
-        </main>
+      <div className="md:flex">
+        <Sidebar email={user.email} />
+        <div className="min-w-0 flex-1">
+          <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
+            {children}
+          </main>
+        </div>
       </div>
     </div>
   );

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import { BOOKING_URL } from "@/lib/site";
+import Button from "@/components/site/Button";
+import PageHeader from "@/components/site/PageHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/site/SiteHeader";
+import st from "@/components/site/site.module.css";
+import { BOOKING_URL, CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
 import { MODEL_CATALOG } from "@/lib/model-catalog";
 import CodeBlock from "./code-block";
 
@@ -10,12 +13,12 @@ import CodeBlock from "./code-block";
 // same source the inference API validates against, so the page can never
 // drift from what the endpoint actually accepts.
 export const metadata: Metadata = {
-  title: "Models | Clove OS",
-  description:
-    "The Clove OS model catalog: sova-finance, sova-code, sova-reason, and qwen3-4b. Task-specialized models on the sovereign GPU lane, behind one OpenAI-compatible endpoint.",
+  title: "API catalog | Clove OS",
+  description: "Task-specialised presets behind one OpenAI-compatible endpoint.",
+  robots: { index: false },
 };
 
-const ENDPOINT = "https://sova-native.vercel.app/api/v1/chat/completions";
+const ENDPOINT = "https://your-host.example/api/v1/chat/completions";
 
 // One worked example prompt per catalog entry, keyed by model id.
 const SAMPLE_PROMPTS: Record<string, string> = {
@@ -29,7 +32,7 @@ const SAMPLE_PROMPTS: Record<string, string> = {
 function curlFor(model: string): string {
   const prompt = SAMPLE_PROMPTS[model] ?? "Introduce yourself in one sentence.";
   return String.raw`curl ${ENDPOINT} \
-  -H "Authorization: Bearer $SOVA_API_KEY" \
+  -H "Authorization: Bearer $CLOVE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "${model}",
@@ -42,118 +45,60 @@ function curlFor(model: string): string {
 
 export default function ModelsPage() {
   return (
-    <main id="top">
-      <Nav />
-
-      {/* ============================ HERO ============================ */}
-      <section className="relative overflow-hidden">
-        <div className="grid-bg absolute inset-0 opacity-70" aria-hidden />
-        <div className="container-x relative pt-28 pb-16 sm:pt-32">
-          <p className="eyebrow">
-            <span className="signal-dot--calm inline-block h-2 w-2 rounded-full" aria-hidden />
-            Clove OS inference API · model catalog
-          </p>
-          <h1 className="display mt-6 max-w-[20ch] text-[clamp(2.6rem,6.5vw,4.6rem)]">
-            The catalog.
-          </h1>
-          <p className="lead mt-5 max-w-2xl">
-            Task-specialized models on Clove OS&apos;s sovereign GPU, one
-            OpenAI-compatible endpoint.
-          </p>
-          <p className="mono mt-6 text-sm text-[var(--faint)]">
-            POST /api/v1/chat/completions · OpenAI-compatible · metered per key
-          </p>
+    <>
+      <SiteHeader />
+      <main id="main-content">
+        <PageHeader
+          eyebrow="Inference API · catalog"
+          title="The API catalog."
+          lede="Task-specialised presets behind one OpenAI-compatible endpoint."
+        />
+        <div className={st.wrap}>
+          <p className="mono mt-6 text-sm text-[var(--faint)]">POST /api/v1/chat/completions · metered per key</p>
         </div>
-      </section>
 
-      {/* ======================== CATALOG CARDS ======================== */}
-      <section className="container-x pb-20">
-        <div className="grid gap-5 lg:grid-cols-2">
-          {MODEL_CATALOG.map((entry) => (
-            <article
-              key={entry.id}
-              className="flex h-full flex-col rounded-2xl border border-[var(--line)] bg-[var(--paper-2)] p-6 sm:p-7"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="mono text-[0.95rem] text-[var(--ink)]">{entry.id}</p>
-                <span className="tag">
-                  {entry.systemPrompt ? "specialist preset" : "base model"}
-                </span>
-              </div>
-              <h2 className="font-display mt-4 text-2xl font-semibold text-[var(--ink)]">
-                {entry.label}
-              </h2>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--muted)]">
-                {entry.blurb}
-              </p>
-              <p className="mono mt-4 text-[0.68rem] uppercase tracking-[0.12em] text-[var(--faint)]">
-                {entry.base} · {entry.lane} GPU lane
-              </p>
-              <div aria-hidden className="flex-1" />
-              <CodeBlock lang="bash" label={`curl · ${entry.id}`} code={curlFor(entry.id)} />
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ========================== ON DEMAND ========================== */}
-      <section id="on-demand" className="border-t border-[var(--line)]">
-        <div className="container-x section">
-          <p className="eyebrow">
-            <span className="signal-dot--calm inline-block h-2 w-2 rounded-full" aria-hidden />
-            Beyond the catalog
-          </p>
-          <h2 className="display mt-5 max-w-2xl text-[clamp(2rem,4.6vw,3.3rem)]">On demand.</h2>
-          <p className="lead mt-5 max-w-2xl">
-            Bigger weights, same endpoint. The trillion-parameter class runs on
-            the managed lane for committed workloads.
-          </p>
-          <div className="mt-10 flex flex-col gap-6 rounded-2xl border border-[var(--line)] bg-[var(--paper-2)] p-7 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <p className="text-[0.98rem] leading-relaxed text-[var(--ink)]">
-                Trillion-parameter class (GLM-4.x, Kimi K2) available on the
-                managed lane for committed workloads.
-              </p>
-              <p className="mono mt-2 text-xs leading-relaxed text-[var(--faint)]">
-                None of them are listed in the catalog until the lane can
-                actually serve them.
-              </p>
-            </div>
-            <a href={BOOKING_URL} target="_blank" rel="noopener" className="btn btn-ghost flex-none">
-              Book a call
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
+        <section className={`${st.wrap} ${st.section}`}>
+          <div className="grid gap-5 lg:grid-cols-2">
+            {MODEL_CATALOG.map((entry, i) => (
+              <article
+                key={entry.id}
+                className="flex h-full min-w-0 flex-col rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5 sm:p-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="mono text-[0.9rem] text-[var(--ink)]">Preset 0{i + 1}</p>
+                  <span className="mono rounded-md border border-[var(--line-2)] px-2 py-0.5 text-[0.7rem] uppercase tracking-[0.08em] text-[var(--faint)]">
+                    Preset
+                  </span>
+                </div>
+                <h2 className="mt-4 text-xl font-semibold text-[var(--ink)]">{entry.label}</h2>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--muted)]">{entry.blurb}</p>
+                <div aria-hidden className="flex-1" />
+                <div className="min-w-0">
+                  <CodeBlock lang="bash" label="curl · preset" code={curlFor(entry.id)} />
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ========================== NOTE STRIP ========================== */}
-      <div className="border-y border-[var(--line)] bg-[var(--paper-2)]">
-        <div className="container-x flex flex-col gap-3 py-5 sm:flex-row sm:gap-10">
-          <p className="mono flex items-start gap-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[var(--signal)]" aria-hidden />
-            <span>
-              Every model is metered per key. Totals and per-model stats are at{" "}
-              <Link href="/portal" className="ulink">
-                /portal
-              </Link>
-              .
-            </span>
+        <section className={`${st.wrap} ${st.section}`}>
+          <div className={st.panel}>
+            <h2 className={st.h3}>Need something that is not listed?</h2>
+            <p className={`${st.body} mt-3`}>
+              Tell us the workload. If a small model trained on your work is the better answer, we will say so.
+            </p>
+            <div className={st.actions}>
+              <Button href={CONTACT_MAILTO}>Email {CONTACT_EMAIL}</Button>
+              <Button href={BOOKING_URL} variant="secondary">Book a call</Button>
+            </div>
+          </div>
+          <p className={`${st.caption} mt-6`}>
+            Every call is metered per key. Totals and per-model stats are in the{" "}
+            <Link href="/portal" className="underline">portal</Link>.
           </p>
-          <p className="mono flex items-start gap-2.5 text-sm leading-relaxed text-[var(--muted)]">
-            <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[var(--pine)]" aria-hidden />
-            <span>
-              The specialists are presets on the same base model, not separate
-              weights: same qwen3-4b, curated behavior. Pick the id that matches
-              the task; the preset ships with it.
-            </span>
-          </p>
-        </div>
-      </div>
-
-      <Footer />
-    </main>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

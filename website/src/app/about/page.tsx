@@ -1,98 +1,77 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import { BOOKING_URL, CONTACT_MAILTO } from "@/lib/site";
+import PageHeader from "@/components/site/PageHeader";
+import Section from "@/components/site/Section";
+import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/site/SiteHeader";
+import s from "@/components/site/site.module.css";
 
 export const metadata: Metadata = {
-  title: "About · Clove OS",
+  title: "About | Clove OS",
   description:
-    "Clove OS is a small, senior team of IIT engineers turning traditional companies into new-age, AI-native ones.",
+    "Clove OS is a small team building AI you can own: models trained on your own work, tested against what you use today.",
 };
 
-const PRINCIPLES: [string, string][] = [
-  ["We ship, we don't pitch", "No forty-slide decks. Every engagement ends in something running that you can use and measure."],
-  ["Senior and hands-on", "The IIT engineers who scope your work are the ones who build it. No junior hand-off, no layers in between."],
-  ["We own the outcome", "You're buying a working result, not billed hours. Fixed-scope pilots and clear retainers."],
-  ["Your data stays yours", "Code, prompts, models, and data are yours. No lock-in, and nothing you share trains a model."],
+const WAYS = [
+  {
+    n: "01",
+    title: "Measured before promised",
+    body: "Every project starts with a test on examples you trust. We continue only if the result beats what you use today.",
+  },
+  {
+    n: "02",
+    title: "The people who scope it build it",
+    body: "No hand-off to a junior team. The engineers you talk to are the ones doing the work.",
+  },
+  {
+    n: "03",
+    title: "You keep what we build",
+    body: "Weights, verifiers, prompts and data stay yours. Nothing you share trains anyone else's model.",
+  },
 ];
 
 export default function AboutPage() {
   return (
-    <main id="top">
-      <Nav />
+    <>
+      <SiteHeader />
+      <main id="main-content">
+        <PageHeader
+          eyebrow="About Clove OS"
+          title="A small team that builds AI you can own."
+          lede="Clove OS is early. We are a small team of engineers talking with teams to find where a small model, trained on their own work, can replace a large one they rent today."
+        />
 
-      {/* hero */}
-      <section className="relative overflow-hidden pt-32 pb-16 lg:pt-36">
-        <div className="grid-bg absolute inset-0" aria-hidden />
-        <div className="container-x relative max-w-3xl">
-          <p className="eyebrow">
-            <span className="signal-dot" aria-hidden />
-            About Clove OS
-          </p>
-          <h1 className="display mt-6 text-[clamp(2.4rem,5vw,3.8rem)]">
-            We&apos;re the team that makes AI actually{" "}
-            <span className="text-[var(--signal)]">ship.</span>
-          </h1>
-          <p className="lead mt-7">
-            Clove OS is a small, senior team of IIT engineers. We started it because
-            we kept seeing the same thing: a company gets a shiny AI demo, then
-            nothing reaches production. The pilot dies, the budget is gone, and how
-            the business actually works never changes.
-          </p>
-          <p className="lead mt-5">
-            So we built a different kind of firm. We find where AI genuinely pays
-            off, build the systems to match, and keep them running. The result is a
-            traditional business turned into a new-age, AI-native one, in days and
-            weeks, not months.
-          </p>
-        </div>
-      </section>
+        <Section id="why" title="A demo is not a deployment.">
+          <div className={s.narrow}>
+            <p className={s.body}>
+              A good AI demo rarely reaches production: the cost is hard to predict, the data leaves the building and the model belongs to someone else. We build the other version, a model trained on your work and kept by you.
+            </p>
+          </div>
+        </Section>
 
-      {/* principles */}
-      <section className="section border-t border-[var(--line)]">
-        <div className="container-x">
-          <p className="eyebrow mb-8">
-            <span className="signal-dot--calm inline-block h-2 w-2 rounded-full" aria-hidden /> How we operate
-          </p>
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">
-            {PRINCIPLES.map(([k, v]) => (
-              <div key={k} className="bg-[var(--paper-2)] p-6">
-                <div className="mb-4 h-px w-8 bg-[var(--signal)]" />
-                <p className="font-display text-lg font-semibold text-[var(--ink)]">{k}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{v}</p>
+        <Section id="how" title="How we work.">
+          <div className={`${s.grid3} ${s.gridWide}`}>
+            {WAYS.map((w, i) => (
+              <div key={w.n} className={`${s.panel} ${i === 0 ? s.panelPeach : ""}`}>
+                <span className={s.num}>{w.n}</span>
+                <h3 className={s.h3}>{w.title}</h3>
+                <p className={s.panelBody}>{w.body}</p>
+                {i === 0 ? <div className={s.plateMock} aria-hidden="true">{["scope", "build", "run"].map(x => <span key={x}>{x}</span>)}<span>Illustrative</span></div> : null}
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* cta */}
-      <section className="section border-t border-[var(--line)]">
-        <div className="container-x">
-          <div className="rounded-[1.5rem] border border-[var(--line)] bg-[var(--paper-2)] px-6 py-14 text-center sm:px-8">
-            <h2 className="display text-[clamp(1.9rem,4vw,2.8rem)]">
-              See what this looks like on your business.
-            </h2>
-            <p className="lead mx-auto mt-4 max-w-lg">
-              A 30-minute call. No deck, no pressure.
+        <Section id="where" title="Where we are.">
+          <div className={s.narrow}>
+            <p className={s.body}>
+              We are doing discovery. We are talking to teams that are blocked on inference or AI integration,
+              learning what blocks them and testing the approach on real workloads. We have no public benchmarks yet.
+              We will publish numbers when they are measured on a workload we can describe.
             </p>
-            {/* Full-width on phones so the CTAs stack cleanly; side by side from sm up. */}
-            <div className="mx-auto mt-8 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
-              <a href={BOOKING_URL} target="_blank" rel="noopener" className="btn btn-primary min-h-[44px] w-full sm:w-auto">
-                Book a call
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-              <a href={CONTACT_MAILTO || "/#contact"} className="btn btn-ghost min-h-[44px] w-full sm:w-auto">
-                {CONTACT_MAILTO ? "Email us" : "Get in touch"}
-              </a>
-            </div>
           </div>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+        </Section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

@@ -34,7 +34,7 @@ const RETRY_FACTS = [
   "400, 413, 415, 422: fix the request first. The message says what to change; retrying unchanged will fail again.",
   "429: back off and retry. The active request count drops as in-flight calls finish.",
   "503 and 504: retry shortly with the same body.",
-  "Every error response carries an X-Request-Id header. Quote it when reporting a failed call to Sova.",
+  "Every error response carries an X-Request-Id header. Quote it when reporting a failed call to Clove OS.",
 ];
 
 export default function ErrorsPage() {

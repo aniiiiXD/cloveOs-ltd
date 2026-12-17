@@ -7,16 +7,17 @@ import Callout from "../../callout";
 export const metadata: Metadata = {
   title: "Models",
   description:
-    "GET /models lists the Clove OS model catalog: the four model ids your key can call (sova-finance, sova-code, sova-reason, qwen3-4b), each owned_by sova. Requires the same bearer token as chat completions.",
+    "GET /models lists the Clove OS model catalog: the preset ids your key can call. Requires the same bearer token as chat completions.",
 };
 
 // String.raw keeps the shell line continuations literal.
-const MODELS_CURL = String.raw`curl https://sova-native.vercel.app/api/v1/models \
-  -H "Authorization: Bearer $SOVA_API_KEY"`;
+const MODELS_CURL = String.raw`curl https://your-host.example/api/v1/models \
+  -H "Authorization: Bearer $CLOVE_API_KEY"`;
 
 const MODELS_RESPONSE = `{
   "object": "list",
   "data": [
+    // example ids: use the ones your own call returns
     { "id": "sova-finance", "object": "model", "created": 0, "owned_by": "sova" },
     { "id": "sova-code", "object": "model", "created": 0, "owned_by": "sova" },
     { "id": "sova-reason", "object": "model", "created": 0, "owned_by": "sova" },
@@ -41,13 +42,13 @@ export default function ModelsPage() {
 
       <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-2)]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 p-5">
-          <span className="mono rounded-md border border-[var(--line-3)] px-2 py-1 text-[0.72rem] font-medium tracking-[0.08em] text-[var(--ink)]">
+          <span className="mono rounded-full border border-[var(--line-3)] px-2 py-1 text-[0.72rem] font-medium tracking-[0.08em] text-[var(--ink)]">
             GET
           </span>
           <code className="mono text-sm text-[var(--ink)]">/models</code>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-[var(--line)] px-5 py-3">
-          <span className="mono text-xs text-[var(--muted)]">Auth: Bearer sk-sova-...</span>
+          <span className="mono text-xs text-[var(--muted)]">Auth: Bearer sk-...</span>
           <span className="mono text-xs text-[var(--muted)]">Body: none</span>
         </div>
       </div>
@@ -71,8 +72,8 @@ export default function ModelsPage() {
         </P>
         <Callout variant="info" title="The list is discovery, not routing">
           Chat requests name the model explicitly, and every id in this list is
-          a valid <C>model</C> value. The specialist ids are presets on the
-          same base model; see{" "}
+          a valid <C>model</C> value. The specialist presets share one
+          underlying model; see{" "}
           <Link href="/docs/api-reference/chat-completions" className="ulink">
             Chat Completions
           </Link>{" "}

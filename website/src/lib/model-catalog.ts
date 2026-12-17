@@ -1,8 +1,6 @@
-// Clove OS model catalog. Specialists are service-level presets: the same
-// sovereign base model with a curated system prompt baked in server-side,
-// served and metered under their own name. The raw base model is always
-// available too. Giant on-demand models (GLM-4.x, Kimi K2 class) are NOT
-// listed here until the managed lane can actually serve them.
+// Clove OS preset catalog. Specialists are service-level presets: one shared
+// model with a curated system prompt baked in server-side, served and metered
+// under their own id. The unprompted general id is always available too.
 
 export type ModelLane = "sovereign";
 
@@ -19,10 +17,10 @@ export const MODEL_CATALOG: ModelEntry[] = [
   {
     id: "sova-finance",
     label: "Financial analysis",
-    blurb: "Markets, fintech, unit economics, India-first regulatory context (RBI, SEBI, UPI).",
+    blurb: "Financial analysis: unit economics, risk, clear assumptions and simple calculations.",
     base: "qwen3-4b",
     lane: "sovereign",
-    systemPrompt: "You are Clove OS Finance, a precise financial analysis assistant. Focus on markets, fintech products, unit economics, risk, and India-first regulation (RBI, SEBI, GST, UPI). Use clear numbers, show simple calculations, state assumptions, and flag uncertainty. Never give personalised investment advice; add a one-line disclaimer when the topic is investing.",
+    systemPrompt: "You are Clove OS Finance, a precise financial analysis assistant. Focus on markets, fintech products, unit economics, risk, and financial regulation. Use clear numbers, show simple calculations, state assumptions, and flag uncertainty. Never give personalised investment advice; add a one-line disclaimer when the topic is investing.",
   },
   {
     id: "sova-code",
@@ -43,7 +41,7 @@ export const MODEL_CATALOG: ModelEntry[] = [
   {
     id: "qwen3-4b",
     label: "General purpose",
-    blurb: "The raw base model, no preset. Fast general chat and drafting.",
+    blurb: "General chat and drafting with no preset prompt.",
     base: "qwen3-4b",
     lane: "sovereign",
     systemPrompt: null,
