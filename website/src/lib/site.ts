@@ -1,7 +1,7 @@
 export const BRAND_NAME = "Clove OS";
-export const SITE_TITLE = `${BRAND_NAME} | Agents improve where they’re trained`;
+export const SITE_TITLE = `${BRAND_NAME} | A model that’s yours to keep`;
 export const SITE_DESCRIPTION =
-  "Clove OS turns your workflow into a training environment that scores every attempt, trains a small open-weight model against it, tunes the harness, and serves it. You keep the weights and the environment.";
+  "Clove OS trains a small open-weight model on your company’s work and tunes the stack that serves it. You keep the weights.";
 
 export const BOOKING_URL = "https://cal.com/aniruddh-sharma-rygvji/30min";
 

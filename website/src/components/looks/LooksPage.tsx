@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { BOOKING_URL, BRAND_NAME, CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
 import HeroStack from "./HeroStack";
-import HeroWords from "./HeroWords";
 import Marquee from "./Marquee";
 import { ChromeFooter, ChromeHeader } from "./SiteChrome";
 import Proof from "./Proof";
 import Reveal from "./Reveal";
 import Router from "./Router";
-import { display, mono, sans, serif } from "./fonts";
+import { mono, sans, serif } from "./fonts";
 import s from "./looks.module.css";
 
 const TRIO = [
@@ -44,7 +43,7 @@ function Plate({ kind, children }: { kind: string; children: React.ReactNode }) 
 
 export default function LooksPage() {
   return (
-    <div className={`${s.root} ${sans.variable} ${serif.variable} ${mono.variable} ${display.variable}`}>
+    <div className={`${s.root} ${sans.variable} ${serif.variable} ${mono.variable}`}>
       <ChromeHeader />
       <main id="main-content">
         {/* 1 Hero */}
@@ -53,12 +52,13 @@ export default function LooksPage() {
               <div className={s.heroTop}>
                 <p className={s.tag}>| · EARLY STAGE · |</p>
                 <h1 className={s.h1}>
-                  <HeroWords />
+                  <span className={s.h1a}>A model that’s</span>
+                  <span className={s.h1b}>yours to <em>keep.</em></span>
                 </h1>
               </div>
               <HeroStack />
               <div className={s.heroBottom}>
-                <p className={s.lede}>{BRAND_NAME} turns one of your workflows into a training environment that scores every attempt. We train a small open-weight model against it, tune the harness around it, and serve it where you choose. You keep the weights and the environment.</p>
+                <p className={s.lede}>{BRAND_NAME} trains a small open-weight model to do one of your workflows. You keep the weights and run them wherever you choose.</p>
                 <div className={s.actions}>
                   <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`${s.pill} ${s.pillOchre}`}>Book a call</a>
                   <a href="#how" className={`${s.pill} ${s.pillOutline}`}>See how it works</a>
