@@ -1,0 +1,24 @@
+.grid { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.card { display: grid; gap: 6px; align-content: start; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.6); }
+.join { border-style: dashed; background: transparent; }
+.avatar { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 14px; border-radius: 9999px; background: var(--line); color: var(--bone); font-family: var(--font-mono), monospace; font-size: 15px; }
+.name { margin: 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; color: var(--bone); }
+.role { margin: 0; color: var(--sand); font-size: 0.9375rem; }
+.link { margin-top: 10px; width: fit-content; font-family: var(--font-mono), monospace; font-size: 12px; color: var(--bone); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); }
+.link:hover { color: #8f5608; }
+
+/* left / right beats */
+.beats { display: grid; }
+.beat { display: grid; gap: 20px 64px; align-items: start; padding: 48px 0; border-top: 1px solid var(--line); }
+.beat:last-child { border-bottom: 1px solid var(--line); }
+.beatHead { display: grid; gap: 14px; }
+.idx { font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--sand-dim); }
+.beatTitle { margin: 0; font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; color: var(--bone); }
+.beatBody { margin: 0; max-width: 46ch; font-size: 1.125rem; line-height: 1.55; color: var(--sand); }
+@media (min-width: 860px) {
+  .beat { grid-template-columns: 1fr 1fr; padding: 72px 0; }
+  .flip .beatHead { order: 2; text-align: right; justify-items: end; }
+  .flip .beatBody { order: 1; }
+  .beat:not(.flip) .beatBody { justify-self: end; padding-top: 28px; }
+  .flip .beatBody { padding-top: 28px; }
+}

@@ -1,75 +1,82 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/site/PageHeader";
 import Section from "@/components/site/Section";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
-import s from "@/components/site/site.module.css";
+import { CONTACT_EMAIL } from "@/lib/site";
+import t from "./team.module.css";
 
 export const metadata: Metadata = {
-  title: "About | Clove OS",
-  description:
-    "Clove OS is a small team building AI you can own: models trained on your own work, tested against what you use today.",
+  title: "Team | Clove OS",
+  description: "The team behind Clove OS: a small group of engineers, from model maths to forward-deployed work.",
 };
 
-const WAYS = [
+// Add a person here and a card appears. Keep it to facts the person has approved.
+const TEAM = [
+  { name: "Aniruddh Sharma", role: "Founder", email: CONTACT_EMAIL },
+];
+
+const BEATS = [
   {
     n: "01",
-    title: "Measured before promised",
-    body: "Every project starts with a test on examples you trust. We continue only if the result beats what you use today.",
+    title: "A small team of crazy engineers.",
+    body: "From the maths inside the machine to forward-deployed engineers who learn your business, the people you talk to are the people who build it.",
   },
   {
     n: "02",
-    title: "The people who scope it build it",
-    body: "No hand-off to a junior team. The engineers you talk to are the ones doing the work.",
+    title: "Fun with work.",
+    body: "We like the problems. Teaching a model a hard task and watching it get better is a good way to spend a day, and good work comes from people who enjoy it.",
   },
   {
     n: "03",
-    title: "You keep what we build",
-    body: "Weights, verifiers, prompts and data stay yours. Nothing you share trains anyone else's model.",
+    title: "Merit over anything.",
+    body: "A company is the vector sum of its people. We hire for what you have built, not where you have been, and the best idea wins whoever had it.",
   },
 ];
+
+const initials = (n: string) => n.split(" ").map(w => w[0]).join("").slice(0, 2);
 
 export default function AboutPage() {
   return (
     <>
       <SiteHeader />
       <main id="main-content">
-        <PageHeader
-          eyebrow="About Clove OS"
-          title="A small team that builds AI you can own."
-          lede="Clove OS is early. We are a small team of engineers talking with teams to find where a small model, trained on their own work, can replace a large one they rent today."
-        />
+        <PageHeader eyebrow="Team" title="The people behind it." />
 
-        <Section id="why" title="A demo is not a deployment.">
-          <div className={s.narrow}>
-            <p className={s.body}>
-              A good AI demo rarely reaches production: the cost is hard to predict, the data leaves the building and the model belongs to someone else. We build the other version, a model trained on your work and kept by you.
-            </p>
-          </div>
-        </Section>
-
-        <Section id="how" title="How we work.">
-          <div className={`${s.grid3} ${s.gridWide}`}>
-            {WAYS.map((w, i) => (
-              <div key={w.n} className={`${s.panel} ${i === 0 ? s.panelPeach : ""}`}>
-                <span className={s.num}>{w.n}</span>
-                <h3 className={s.h3}>{w.title}</h3>
-                <p className={s.panelBody}>{w.body}</p>
-                {i === 0 ? <div className={s.plateMock} aria-hidden="true">{["scope", "build", "run"].map(x => <span key={x}>{x}</span>)}<span>Illustrative</span></div> : null}
+        <Section id="beats">
+          <div className={t.beats}>
+            {BEATS.map((b, i) => (
+              <div key={b.n} className={`${t.beat} ${i % 2 ? t.flip : ""}`}>
+                <div className={t.beatHead}>
+                  <span className={t.idx}>{b.n}</span>
+                  <h2 className={t.beatTitle}>{b.title}</h2>
+                </div>
+                <p className={t.beatBody}>{b.body}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section id="where" title="Where we are.">
-          <div className={s.narrow}>
-            <p className={s.body}>
-              We are doing discovery. We are talking to teams that are blocked on inference or AI integration,
-              learning what blocks them and testing the approach on real workloads. We have no public benchmarks yet.
-              We will publish numbers when they are measured on a workload we can describe.
-            </p>
-          </div>
+        <Section id="team">
+          <ul className={t.grid}>
+            {TEAM.map(p => (
+              <li key={p.name} className={t.card}>
+                <span className={t.avatar} aria-hidden="true">{initials(p.name)}</span>
+                <h3 className={t.name}>{p.name}</h3>
+                <p className={t.role}>{p.role}</p>
+                <a className={t.link} href={`mailto:${p.email}`}>{p.email}</a>
+              </li>
+            ))}
+            <li className={`${t.card} ${t.join}`}>
+              <span className={t.avatar} aria-hidden="true">+</span>
+              <h3 className={t.name}>You?</h3>
+              <p className={t.role}>Founding engineers and a GTM intern</p>
+              <Link className={t.link} href="/careers">See open roles →</Link>
+            </li>
+          </ul>
         </Section>
+
       </main>
       <SiteFooter />
     </>

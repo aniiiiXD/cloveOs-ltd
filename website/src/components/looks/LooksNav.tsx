@@ -10,9 +10,11 @@ const LINKS = [
   { label: "Services", href: "/consult" },
   { label: "How it works", href: "/#how" },
   { label: "Demo", href: "/demo" },
-  { label: "Docs", href: "/docs" },
-  { label: "About", href: "/about" },
+  { label: "Team", href: "/about" },
 ];
+
+// The phone menu also carries the two links that live as buttons on desktop.
+const MENU_LINKS = [...LINKS, { label: "Careers", href: "/careers" }, { label: "Docs", href: "/docs" }];
 
 export default function LooksNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -35,12 +37,12 @@ export default function LooksNav() {
           ))}
         </nav>
         <div className={s.navRight}>
-          <Link href="/docs" className={`${s.pill} ${s.pillGrey} ${s.hideSm}`}>Docs</Link>
+          <Link href="/careers" className={`${s.pill} ${s.pillGrey} ${s.hideSm}`}>Careers</Link>
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`${s.pill} ${s.pillInk} ${s.hideSm}`}>Book a call</a>
           <details className={s.menu}>
             <summary className={`${s.pill} ${s.pillGrey}`}>Menu</summary>
             <div className={s.menuSheet}>
-              {LINKS.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+              {MENU_LINKS.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={s.menuCta}>Book a call</a>
             </div>
           </details>

@@ -8,7 +8,7 @@ import s from "./looks.module.css";
 const COLS: { h: string; l: [string, string][] }[] = [
   { h: "Product", l: [["How it works", "/#how"], ["Demo", "/demo"], ["API catalog", "/models"]] },
   { h: "Services", l: [["Advise", "/consult"], ["Build", "/consult"], ["Run", "/consult"]] },
-  { h: "Company", l: [["About", "/about"], ["Careers", "/careers"]] },
+  { h: "Company", l: [["Team", "/about"], ["Careers", "/careers"]] },
   { h: "Docs", l: [["Quickstart", "/docs/quickstart"], ["API reference", "/docs"]] },
 ];
 
