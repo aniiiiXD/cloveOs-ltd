@@ -21,8 +21,7 @@ export default function HeroWords() {
       setI(BEATS.length - 1);
       return;
     }
-    if (i >= BEATS.length - 1) return;
-    const t = setTimeout(() => setI(n => n + 1), HOLD_MS);
+    const t = setTimeout(() => setI(n => (n + 1) % BEATS.length), HOLD_MS);
     return () => clearTimeout(t);
   }, [i]);
 
