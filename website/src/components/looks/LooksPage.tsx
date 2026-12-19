@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BOOKING_URL, BRAND_NAME, CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
 import HeroStack from "./HeroStack";
+import HeroWords from "./HeroWords";
 import Marquee from "./Marquee";
 import { ChromeFooter, ChromeHeader } from "./SiteChrome";
 import Proof from "./Proof";
@@ -52,8 +53,7 @@ export default function LooksPage() {
               <div className={s.heroTop}>
                 <p className={s.tag}>| · EARLY STAGE · |</p>
                 <h1 className={s.h1}>
-                  <span className={s.h1a}>A model that’s</span>
-                  <span className={s.h1b}>yours to <em>keep.</em></span>
+                  <HeroWords />
                 </h1>
               </div>
               <HeroStack />

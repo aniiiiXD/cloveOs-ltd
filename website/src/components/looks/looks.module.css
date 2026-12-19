@@ -244,3 +244,9 @@
 @media (min-width: 900px) { .hideSm { display: inline-flex; } }
 
 @media (min-width: 900px) and (max-width: 1099px) { .stack { transform: scale(0.82); transform-origin: top left; } }
+
+/* hero beats: same sans as the original h1, stacked so height never jumps */
+.beats { display: grid; max-width: 11em; position: relative; z-index: 3; }
+.beat { grid-area: 1 / 1; font-size: clamp(2.75rem, 6.2vw, 5.5rem); line-height: 0.98; opacity: 0; transform: translateY(14px); filter: blur(8px); transition: opacity 600ms var(--ease), transform 600ms var(--ease), filter 600ms var(--ease); pointer-events: none; }
+.beat[data-on="1"] { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .beat { transition: none; transform: none; filter: none; } }
